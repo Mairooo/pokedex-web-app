@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Pokédex</h1>
+        <p>Nombre de Pokémon : {{ nbPokemons }}</p>
+
+        <!-- Formulaire de recherche -->
+        <form action="/" method="get" class="search-form">
+            <input type="text" id="search" name="search" placeholder="Nom du Pokémon" value="{{ request.args.get('search', '') }}">
+            <button type="submit">Rechercher</button>
+        </form>
+
+        <!-- Affichage des Pokémon -->
+        <ul class="pokemon-list">
+            {% for pokemon in pokemons %}
+            <li class="pokemon-item">
+                <img src="{{ pokemon.url|extract_id|getImg }}" alt="{{ pokemon.name }}">
+                <div class="pokemon-info">
+                    <h2>{{ pokemon.name }}</h2>
+                    <p>URL : {{ pokemon.url }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
